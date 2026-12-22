@@ -1,6 +1,7 @@
 module systolic_array #(
     parameter N = 4,
-    parameter K = 4
+    parameter K = 4,
+    parameter GATE = 1
 )(
     input clk,
     input rst,
@@ -27,7 +28,7 @@ module systolic_array #(
     always @(posedge clk or posedge rst) begin
         if (rst) total_cycles <= 0;
         else if (start) total_cycles <= 0;
-        else if (!done) total_cycles <= total_cycles + 1;
+        else if (load_en || shift_en) total_cycles <= total_cycles + 1;
     end
 
     wire [7:0] a_wires [0:N-1][0:N];
@@ -70,7 +71,9 @@ module systolic_array #(
     generate
         for (i = 0; i < N; i = i + 1) begin : row
             for (j = 0; j < N; j = j + 1) begin : col
-                pe_cell pe_inst (
+                pe_cell #(
+                    .GATE(GATE)
+                ) pe_inst (
                     .clk(clk),
                     .rst(rst),
                     .load(load_en),

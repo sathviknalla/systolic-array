@@ -1,4 +1,6 @@
-module pe_cell(
+module pe_cell #(
+    parameter GATE = 1
+)(
     input clk,
     input rst,
     input load,
@@ -17,14 +19,13 @@ module pe_cell(
     wire a_is_zero = (a_in == 8'd0);
     wire b_is_zero = (b_in == 8'd0);
     
-    // skip must only fire on genuine zero data (valid=1)
+    // Zero-gating pulse must only fire on genuine zero data (valid=1)
     assign skip = a_valid_in && b_valid_in && (a_is_zero || b_is_zero);
     wire do_mac = a_valid_in && b_valid_in && !skip;
 
-    // Operand isolation: freeze inputs to multiplier if not doing MAC
-    // Prevents dynamic power toggling for bubbles and zero-skips
-    wire signed [7:0] a_op = do_mac ? a_in : 8'sd0;
-    wire signed [7:0] b_op = do_mac ? b_in : 8'sd0;
+    // Operand isolation (controlled by parameter GATE for baseline comparison)
+    wire signed [7:0] a_op = (!GATE || do_mac) ? a_in : 8'sd0;
+    wire signed [7:0] b_op = (!GATE || do_mac) ? b_in : 8'sd0;
     wire signed [15:0] prod = a_op * b_op;
 
     always @(posedge clk or posedge rst) begin
