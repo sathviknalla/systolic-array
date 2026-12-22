@@ -48,6 +48,22 @@ The legacy `reports/power_dense.rpt` and `reports/power_sparse.rpt` compared **d
 
 ---
 
+## ASIC Physical Design (Sky130A, LibreLane / OpenLane 2, `4x4 GATE=1`)
+Full RTL-to-GDSII signoff completed using **LibreLane** (Yosys `0.62`, OpenROAD `dcf36133a`, Magic, Netgen, KLayout `0.30.7`) on **Sky130A (`sky130_fd_sc_hd`)**. Full audit details in [`AUDIT_REPORT.md`](AUDIT_REPORT.md) and raw metrics in `asic_sky130/`.
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| **Routing / Magic DRC / KLayout DRC** | **0 / 0 / 0** | PASS |
+| **Magic-vs-KLayout XOR / Netgen LVS** | **0 / 0** | PASS (0 device/net/property diffs) |
+| **Die / Core Area** | **608,941 µm²** / **581,558 µm²** | 30,744 std cells (42.59% util) |
+| **Setup WNS (`nom_tt_025C_1v80`)** | **+5.132 ns** @ 20 ns | **~67.3 MHz** typical (~2.15 GOPS peak) |
+| **Setup WNS (`max_ss_100C_1v60`)** | **-2.375 ns** @ 20 ns | **~44.7 MHz** worst-case SS |
+| **Hold WNS (`min_ff_n40C_1v95`)** | **+0.105 ns** | **0** hold violations across all 9 corners |
+| **Total Power (`nom_tt_025C_1v80`)** | **7.379 mW** | 4.921 mW internal, 2.457 mW switching, 612.3 nW leakage (vectorless) |
+| **GDSII** | `systolic_array.gds` (41.80 MB) | SHA256: `13badb37b656bd1a...15cf3e3` |
+
+---
+
 ## Repository Structure
 ```text
 |-- systolic_array.v      # Top-level NxN array (parameters: N, K, GATE)

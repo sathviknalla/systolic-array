@@ -1,0 +1,20 @@
+{
+  "DESIGN_NAME": "systolic_array",
+  "VERILOG_FILES": [
+    "dir::systolic_array.v",
+    "dir::pe_cell.v",
+    "dir::cycle_ctrl.v",
+    "dir::shiftbuf.v",
+    "dir::requant_unit.v",
+    "dir::skip_counter.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 45,
+  "RUN_LVS": true,
+  "RUN_MAGIC_DRC": true,
+  "RUN_KLAYOUT_DRC": true,
+  "RUN_KLAYOUT_XOR": true,
+  "RUN_ANTENNA_REPAIR": true
+}
