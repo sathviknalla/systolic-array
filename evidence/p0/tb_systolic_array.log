@@ -1,0 +1,44 @@
+--- N=4 GATE=0 ---
+Test 1 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 2 Complete. Latency: 12 cycles, zero-gated MACs: 58
+Test 3 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 31 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 3b (-128 clamp) and 3c (mid-run start ignore) Complete.
+Test 4 Complete. Latency: 12 cycles, zero-gated MACs: 64
+Test 5 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 6 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Random signed tests (4x4, GATE=0): 100 trials complete.
+ALL TESTS PASSED (4x4, GATE=0)!
+--- N=4 GATE=1 ---
+Test 1 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 2 Complete. Latency: 12 cycles, zero-gated MACs: 58
+Test 3 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 31 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 3b (-128 clamp) and 3c (mid-run start ignore) Complete.
+Test 4 Complete. Latency: 12 cycles, zero-gated MACs: 64
+Test 5 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Test 6 Complete. Latency: 12 cycles, zero-gated MACs: 0
+Random signed tests (4x4, GATE=1): 100 trials complete.
+ALL TESTS PASSED (4x4, GATE=1)!
+--- N=8 GATE=0 ---
+Test 1 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 2 Complete. Latency: 24 cycles, zero-gated MACs: 470
+Test 3 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 31 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 3b (-128 clamp) and 3c (mid-run start ignore) Complete.
+Test 4 Complete. Latency: 24 cycles, zero-gated MACs: 512
+Test 5 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 6 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Random signed tests (8x8, GATE=0): 100 trials complete.
+ALL TESTS PASSED (8x8, GATE=0)!
+--- N=8 GATE=1 ---
+Test 1 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 2 Complete. Latency: 24 cycles, zero-gated MACs: 470
+Test 3 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 31 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 3b (-128 clamp) and 3c (mid-run start ignore) Complete.
+Test 4 Complete. Latency: 24 cycles, zero-gated MACs: 512
+Test 5 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Test 6 Complete. Latency: 24 cycles, zero-gated MACs: 0
+Random signed tests (8x8, GATE=1): 100 trials complete.
+ALL TESTS PASSED (8x8, GATE=1)!

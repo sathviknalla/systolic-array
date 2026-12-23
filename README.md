@@ -68,3 +68,12 @@ cd asic_sky130 && librelane --run-tag sky130_run2 config.json
 
 ## Note on Terminology
 This architecture uses **zero-gating** (operand isolation), not **zero-skipping** (latency is fixed regardless of sparsity).
+
+
+## P8 Matched Post-Route SAIF Power Study (`evidence/p8/`)
+10-point sweep (`GATE=0` vs `GATE=1`, `0/25/50/75/90%` zeros, `1,000` back-to-back `4x4` matrices/point, `12.00 ns` / `83.33 MHz`, ALL `fails=0` via post-route `funcsim`; `(* keep = "true" *)` required so Vivado preserves operand gating):
+- **Sparsity scaling:** Dynamic power drops **`30 → 10 mW` (`-66.7%`)** for `GATE=0` and **`32 → 10 mW` (`-68.8%`)** for `GATE=1` from `0%` to `90%` sparsity (`4.61 → 1.44 nJ/matmul`).
+- **`GATE=1` vs `GATE=0` delta (isolated on identical workloads):** `+6.7%` (`0%`), `+4.0%` (`25%`), **`-5.3%` (`50%`)**, **`-7.7%` (`75%`)**, `0.0%` (`90%`).
+- **Disclosure:** SAIF net match rate is `27.2%` (`GATE=0`) / `29.9%` (`GATE=1`); `timesim` SDF showed ~0.5% single-byte mismatches even at `40 ns` period, so `funcsim` (`unisims_ver`) was used.
+
+See [evidence/p8/README.md](evidence/p8/README.md) and [evidence/p8/energy_vs_sparsity.png](evidence/p8/energy_vs_sparsity.png).
