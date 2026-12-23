@@ -1,0 +1,220 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Dec 23 12:46:52 2026
+# Process ID         : 20652
+# Current directory  : C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power
+# Command line       : vivado.exe -mode batch -nojournal -log reports/report_p8_power.log -source report_p8_power.tcl
+# Log file           : C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/report_p8_power.log
+# Journal file       : 
+# Running On         : Lap
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26320
+# Processor Detail   : 12th Gen Intel(R) Core(TM) i5-12500H
+# CPU Frequency      : 3110 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 16
+# Host memory        : 16849 MB
+# Swap memory        : 23634 MB
+# Total Virtual      : 40483 MB
+# Available Virtual  : 7429 MB
+#-----------------------------------------------------------
+source report_p8_power.tcl
+# set sa_dir [pwd]
+# file mkdir "$sa_dir/reports"
+# foreach gate {1 0} {
+#     open_checkpoint "$sa_dir/build/routed_fix_g${gate}.dcp"
+#     foreach sp {0 25 50 75 90} {
+#         puts "=== REPORT POWER GATE=$gate SPARSITY=${sp}% ==="
+#         reset_switching_activity -all
+#         read_saif -strip_path tb_saif_netlist/dut "$sa_dir/saif/p8_g${gate}_s${sp}.saif"
+#         report_power -file "$sa_dir/reports/power_p8_g${gate}_s${sp}.rpt"
+#     }
+#     close_design
+# }
+Command: open_checkpoint C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/build/routed_fix_g1.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.087 . Memory (MB): peak = 319.754 ; gain = 4.199
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.066 . Memory (MB): peak = 756.922 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 468 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.054 . Memory (MB): peak = 855.973 ; gain = 1.504
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.458 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.114 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.692 . Memory (MB): peak = 1474.266 ; gain = 0.000
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.867 . Memory (MB): peak = 1474.266 ; gain = 9.254
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1474.266 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:37 ; elapsed = 00:00:45 . Memory (MB): peak = 1474.266 ; gain = 1167.801
+=== REPORT POWER GATE=1 SPARSITY=0% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s0.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s0.saif
+INFO: [Power 33-26] Design nets matched = 2503 of 8358
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g1_s0.rpt
+30% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+15 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 1523.840 ; gain = 49.574
+=== REPORT POWER GATE=1 SPARSITY=25% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s25.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s25.saif
+INFO: [Power 33-26] Design nets matched = 2503 of 8358
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g1_s25.rpt
+30% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+18 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=1 SPARSITY=50% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s50.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s50.saif
+INFO: [Power 33-26] Design nets matched = 2503 of 8358
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g1_s50.rpt
+30% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+21 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=1 SPARSITY=75% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s75.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s75.saif
+INFO: [Power 33-26] Design nets matched = 2503 of 8358
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g1_s75.rpt
+30% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+24 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=1 SPARSITY=90% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s90.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g1_s90.saif
+INFO: [Power 33-26] Design nets matched = 2503 of 8358
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g1_s90.rpt
+30% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+27 Infos, 5 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+Command: open_checkpoint C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/build/routed_fix_g0.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.084 . Memory (MB): peak = 1534.980 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 468 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 1534.980 ; gain = 0.000
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Read placeStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.345 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.091 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Read Physdb Files: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.503 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Restored from archive | CPU: 0.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.504 . Memory (MB): peak = 1534.980 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1534.980 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1534.980 ; gain = 0.000
+=== REPORT POWER GATE=0 SPARSITY=0% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s0.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s0.saif
+INFO: [Power 33-26] Design nets matched = 2203 of 8102
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g0_s0.rpt
+27% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+14 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=0 SPARSITY=25% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s25.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s25.saif
+INFO: [Power 33-26] Design nets matched = 2203 of 8102
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g0_s25.rpt
+27% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+17 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=0 SPARSITY=50% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s50.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s50.saif
+INFO: [Power 33-26] Design nets matched = 2203 of 8102
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g0_s50.rpt
+27% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+20 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=0 SPARSITY=75% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s75.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s75.saif
+INFO: [Power 33-26] Design nets matched = 2203 of 8102
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g0_s75.rpt
+27% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+23 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+=== REPORT POWER GATE=0 SPARSITY=90% ===
+INFO: [Power 33-167] Parsing SAIF file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s90.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/saif/p8_g0_s90.saif
+INFO: [Power 33-26] Design nets matched = 2203 of 8102
+Command: report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/step4_power/reports/power_p8_g0_s90.rpt
+27% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+26 Infos, 5 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# puts "=== ALL 10 POWER REPORTS DONE ==="
+=== ALL 10 POWER REPORTS DONE ===
+# exit
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 23 12:48:51 2026...

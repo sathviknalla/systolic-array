@@ -1,0 +1,5 @@
+  Size |   MACs | Latency (cyc) | RTL-vs-Python (100 cases)
+--------------------------------------------------------------
+  4x4  |     64 |            12 |       PASS (100 RTL runs)
+  8x8  |    512 |            24 |       PASS (100 RTL runs)
+ 16x16 |   4096 |            48 |        PASS (20 RTL runs)

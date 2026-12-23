@@ -68,3 +68,12 @@ cd asic_sky130 && librelane --run-tag sky130_run2 config.json
 
 ## Note on Terminology
 This architecture uses **zero-gating** (operand isolation), not **zero-skipping** (latency is fixed regardless of sparsity).
+
+
+## P8 Matched Post-Route SAIF Power Study (`evidence/p8/`)
+**Gating saving is NOT demonstrated.** The ungated array (`GATE=0`) shows the same sparsity power drop as the gated array (`GATE=1`):
+- **Sparsity scaling (`funcsim` SAIF, `12.00 ns`, `14` cyc/mat = `168 ns`, `1,000` mats/pt, ALL `fails=0`):** `GATE=0` drops **`30 → 10 mW` (`-66.7%`, `5.04 → 1.68 nJ/mat`)**; `GATE=1` drops **`32 → 10 mW` (`-68.8%`, `5.38 → 1.68 nJ/mat`)** from `0%` to `90%` sparsity. Slice Logic delta is `0.0%` at every point (1 mW resolution).
+- **`GATE=1` vs `GATE=0` delta (isolated on identical workloads):** `+6.7%` (`0%`), `+4.0%` (`25%`), `-5.3%` (`50%`), `-7.7%` (`75%`), `0.0%` (`90%`).
+- **Disclosure:** Post-implementation SDF timing simulation (`timesim`) is **NOT verified** (fails ~0.5% of matrices in `xsim` 2025.2 when `$sdf_annotate` is active; stripping `$sdf_annotate` passes `200/200`). SAIF net match rate is `27.2%` (`GATE=0`) / `29.9%` (`GATE=1`).
+
+See [evidence/p8/README.md](evidence/p8/README.md) and [evidence/p8/energy_vs_sparsity.png](evidence/p8/energy_vs_sparsity.png).
