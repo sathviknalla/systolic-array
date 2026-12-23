@@ -21,14 +21,16 @@ GATE  SP% | Total mW   Dyn mW  Clk mW  Sig mW  Log mW  nJ/mat |       Nets Match
 ```
 
 ## Key Findings (honest report)
+**Gating saving is NOT demonstrated.** The ungated array (`GATE=0`) shows the same sparsity power drop as the gated array (`GATE=1`):
 1. **Sparsity scaling:** Dynamic power drops **`30 → 10 mW` (`-66.7%`)** for `GATE=0` and **`32 → 10 mW` (`-68.8%`)** for `GATE=1` from `0%` to `90%` sparsity (`4.61 → 1.44 nJ/matmul`).
 2. **Isolating `GATE=1` vs `GATE=0` (`(* keep = "true" *)` required so Vivado does not optimize away the gating mux):**
    - `0%` sparsity: `+6.7%` overhead (`30 → 32 mW`)
    - `25%` sparsity: `+4.0%` overhead (`25 → 26 mW`)
-   - `50%` sparsity: **`-5.3%` saving** (`19 → 18 mW`)
-   - `75%` sparsity: **`-7.7%` saving** (`13 → 12 mW`)
-   - `90%` sparsity: `0.0%` delta (`10 → 10 mW`, 1 mW report resolution)
+   - `50%` sparsity: `-5.3%` (`19 → 18 mW`, 1 mW resolution)
+   - `75%` sparsity: `-7.7%` (`13 → 12 mW`, 1 mW resolution)
+   - `90%` sparsity: `0.0%` delta (`10 → 10 mW`, 1 mW resolution)
    - Slice Logic delta: `0.0%` at every point (1 mW report resolution).
-3. **Methodology & Disclosures:**
-   - Vivado 2025.2 `timesim` (`simprims_ver` + SDF) exhibited ~0.5% single-byte mismatches (`mat=187`, `mat=57`) even at `40 ns` period with zero timing violations logged. Post-route `funcsim` (`unisims_ver`) passed **`1,000/1,000` (`fails=0`) on all 10 runs** on the exact same routed checkpoints.
+3. **Methodology & Disclosures (SDF timing simulation is NOT verified):**
+   - Vivado 2025.2 `timesim` (`simprims_ver` + SDF) exhibited ~0.5% single-byte mismatches (`mat=187`, `mat=57`) even at `40 ns` period with zero timing violations logged. Stripping `$sdf_annotate` (`H1_simprims_nosdf`) made `simprims_ver` PASS `200/200` (`fails=0`), isolating the mismatch to `$sdf_annotate("build/dut_g0.sdf",,,,"tool_control")` back-annotation of `dut_g0.sdf` (`19,140` negative `SETUPHOLD` values) in `xsim` 2025.2.
+   - Therefore post-implementation SDF timing simulation is **NOT** claimed as verified; the 10-point SAIF sweep used post-route `funcsim` (`unisims_ver`, all `1,000/1,000` `fails=0`).
    - SAIF net match rate is **`27.2%` (`GATE=0`) / `29.9%` (`GATE=1`)** — below the 90% target; remaining nets use Vivado probabilistic propagation.
