@@ -9,26 +9,27 @@ module systolic_array #(
     input [N*K*8-1:0] act_in,
     input [N*K*8-1:0] wgt_in,
     input [4:0] shift_amt,
-    output [N*N*8-1:0] c_out,
+    output reg [N*N*8-1:0] c_out,
     output [15:0] skip_count,
-    output done,
+    output reg done,
     output reg [15:0] total_cycles
 );
 
-    wire load_en, shift_en;
+    wire load_en, shift_en, done_raw;
     
     cycle_ctrl #(
         .N(N), .K(K)
     ) ctrl_inst (
         .clk(clk), .rst(rst), .start(start),
-        .load_en(load_en), .shift_en(shift_en), .done(done)
+        .load_en(load_en), .shift_en(shift_en), .done(done_raw)
     );
     
     // Cycle counter for testbench self-checking (ignores start while a run is active)
+    // Counts load + compute shift cycles + 1 registered output capture cycle
     always @(posedge clk or posedge rst) begin
         if (rst) total_cycles <= 0;
         else if (load_en) total_cycles <= 1;
-        else if (shift_en) total_cycles <= total_cycles + 1;
+        else if (shift_en || done_raw) total_cycles <= total_cycles + 1;
     end
 
     wire [7:0] a_wires [0:N-1][0:N];
@@ -67,6 +68,7 @@ module systolic_array #(
 
     wire [N*N-1:0] skip_pulses;
     wire signed [31:0] acc_wires [0:N-1][0:N-1];
+    wire [N*N*8-1:0] c_out_comb;
 
     generate
         for (i = 0; i < N; i = i + 1) begin : row
@@ -92,11 +94,22 @@ module systolic_array #(
                 requant_unit rq_inst (
                     .acc(acc_wires[i][j]),
                     .shift_amt(shift_amt),
-                    .c_out(c_out[(i*N+j)*8 +: 8])
+                    .c_out(c_out_comb[(i*N+j)*8 +: 8])
                 );
             end
         end
     endgenerate
+
+    // Register requantized output and align done pulse (breaks acc -> requant -> c_out path)
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            c_out <= {(N*N*8){1'b0}};
+            done  <= 1'b0;
+        end else begin
+            c_out <= c_out_comb;
+            done  <= done_raw;
+        end
+    end
 
     skip_counter #(.N(N)) skip_cnt_inst (
         .clk(clk),

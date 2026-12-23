@@ -104,7 +104,7 @@ def run_rtl_check(N, num_cases=100, gate=1):
     lines = (ROOT / "rtl_out.hex").read_text().strip().splitlines()
     assert len(lines) == num_cases, f"Expected {num_cases} output lines, got {len(lines)}"
 
-    expected_latency = 1 + (2 * N - 2) + N
+    expected_latency = 2 * N + N
     mismatches = 0
     for idx, (line, (A, B, shift_amt)) in enumerate(zip(lines, cases)):
         parts = line.split()

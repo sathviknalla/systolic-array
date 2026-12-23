@@ -90,7 +90,7 @@ module tb_systolic_array();
             wait(done);
             @(posedge clk);
 
-            expected_latency = 1 + (2*N - 2) + K;
+            expected_latency = 2*N + K;
             if (verbose)
                 $display("Test %0d Complete. Latency: %0d cycles, zero-gated MACs: %0d",
                          test_num, total_cycles, skip_count);
@@ -173,7 +173,7 @@ module tb_systolic_array();
         repeat (3) @(posedge clk);
         start = 1; @(posedge clk); start = 0; // spurious start mid-run
         wait(done); @(posedge clk);
-        expected_latency = 1 + (2*N - 2) + K;
+        expected_latency = 2*N + K;
         if (total_cycles !== expected_latency) begin
             $display("  [FAIL] Test 3c mid-run start corrupted total_cycles: expected %0d, got %0d",
                      expected_latency, total_cycles);

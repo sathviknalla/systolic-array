@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date             : Wed Dec 23 06:50:39 2026
+| Date             : Wed Dec 23 07:12:03 2026
 | Host             : Lap running 64-bit major release  (build 9200)
 | Command          : report_power -file reports/power_impl.rpt
 | Design           : systolic_array
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.149        |
+| Total On-Chip Power (W)  | 0.147        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.065        |
+| Dynamic (W)              | 0.063        |
 | Device Static (W)        | 0.084        |
 | Effective TJA (C/W)      | 4.6          |
 | Max Ambient (C)          | 84.3         |
@@ -53,14 +53,14 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.011 |        3 |       --- |             --- |
-| Slice Logic    |     0.030 |     6545 |       --- |             --- |
-|   LUT as Logic |     0.028 |     3542 |     63400 |            5.59 |
+| Slice Logic    |     0.030 |     6675 |       --- |             --- |
+|   LUT as Logic |     0.028 |     3532 |     63400 |            5.57 |
 |   CARRY4       |     0.002 |      468 |     15850 |            2.95 |
-|   Register     |    <0.001 |     1147 |    126800 |            0.90 |
-|   Others       |     0.000 |       46 |       --- |             --- |
-| Signals        |     0.024 |     4123 |       --- |             --- |
+|   Register     |    <0.001 |     1276 |    126800 |            1.01 |
+|   Others       |     0.000 |       47 |       --- |             --- |
+| Signals        |     0.022 |     4063 |       --- |             --- |
 | Static Power   |     0.084 |          |           |                 |
-| Total          |     0.149 |          |           |                 |
+| Total          |     0.147 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -70,7 +70,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.080 |       0.065 |      0.015 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.078 |       0.063 |      0.015 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.018 |       0.000 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -139,7 +139,7 @@ Table of Contents
 +----------------------------+-----------+
 | Name                       | Power (W) |
 +----------------------------+-----------+
-| systolic_array             |     0.065 |
+| systolic_array             |     0.063 |
 |   ctrl_inst                |     0.002 |
 |   row[0].col[0].pe_inst    |     0.005 |
 |   row[0].col[1].pe_inst    |     0.004 |
@@ -149,17 +149,17 @@ Table of Contents
 |   row[1].col[1].pe_inst    |     0.004 |
 |   row[1].col[2].pe_inst    |     0.003 |
 |   row[1].col[3].pe_inst    |     0.003 |
-|   row[2].col[0].pe_inst    |     0.004 |
+|   row[2].col[0].pe_inst    |     0.003 |
 |   row[2].col[1].pe_inst    |     0.003 |
 |   row[2].col[2].pe_inst    |     0.003 |
 |   row[2].col[3].pe_inst    |     0.003 |
-|   row[3].col[0].pe_inst    |     0.003 |
+|   row[3].col[0].pe_inst    |     0.002 |
 |   row[3].col[1].pe_inst    |     0.002 |
 |   row[3].col[2].pe_inst    |     0.002 |
 |   row[3].col[3].pe_inst    |     0.002 |
 |   wgt_bufs[0].wgt_buf_inst |     0.002 |
 |   wgt_bufs[1].wgt_buf_inst |     0.002 |
-|   wgt_bufs[2].wgt_buf_inst |     0.002 |
+|   wgt_bufs[2].wgt_buf_inst |     0.001 |
 |   wgt_bufs[3].wgt_buf_inst |     0.001 |
 +----------------------------+-----------+
 
