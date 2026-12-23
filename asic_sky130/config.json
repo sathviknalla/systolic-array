@@ -1,12 +1,12 @@
 {
   "DESIGN_NAME": "systolic_array",
   "VERILOG_FILES": [
-    "dir::systolic_array.v",
-    "dir::pe_cell.v",
-    "dir::cycle_ctrl.v",
-    "dir::shiftbuf.v",
-    "dir::requant_unit.v",
-    "dir::skip_counter.v"
+    "dir::../systolic_array.v",
+    "dir::../pe_cell.v",
+    "dir::../cycle_ctrl.v",
+    "dir::../shiftbuf.v",
+    "dir::../requant_unit.v",
+    "dir::../skip_counter.v"
   ],
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 20.0,

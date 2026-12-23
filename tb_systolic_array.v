@@ -150,6 +150,43 @@ module tb_systolic_array();
         for (k=0; k<K; k=k+1) for (j=0; j<N; j=j+1) B[k][j] = 8'sd127;
         run_test(3, 1);
 
+        // 3b. Negative saturation clamp (-128 * +127, shift_amt = 2 -> clamps to -128)
+        shift_amt = 2;
+        for (i=0; i<N; i=i+1) for (k=0; k<K; k=k+1) A[i][k] = -8'sd128;
+        for (k=0; k<K; k=k+1) for (j=0; j<N; j=j+1) B[k][j] = 8'sd127;
+        run_test(31, 1);
+        for (i=0; i<N; i=i+1) for (j=0; j<N; j=j+1) begin
+            if ($signed(c_out_flat[(i*N+j)*8 +: 8]) !== -8'sd128) begin
+                $display("  [FAIL] Test 3b expected clamp -128 at C[%0d][%0d], got %0d",
+                         i, j, $signed(c_out_flat[(i*N+j)*8 +: 8]));
+                fail_count = fail_count + 1;
+            end
+        end
+
+        // 3c. Mid-run start pulse must NOT reset total_cycles or corrupt output
+        shift_amt = 2;
+        for (i=0; i<N; i=i+1) for (k=0; k<K; k=k+1) A[i][k] = ((i+k)%7) + 1;
+        for (k=0; k<K; k=k+1) for (j=0; j<N; j=j+1) B[k][j] = ((j+k)%5) + 1;
+        compute_golden();
+        @(posedge clk); start = 1;
+        @(posedge clk); start = 0;
+        repeat (3) @(posedge clk);
+        start = 1; @(posedge clk); start = 0; // spurious start mid-run
+        wait(done); @(posedge clk);
+        expected_latency = 1 + (2*N - 2) + K;
+        if (total_cycles !== expected_latency) begin
+            $display("  [FAIL] Test 3c mid-run start corrupted total_cycles: expected %0d, got %0d",
+                     expected_latency, total_cycles);
+            fail_count = fail_count + 1;
+        end
+        for (i=0; i<N; i=i+1) for (j=0; j<N; j=j+1) begin
+            if ($signed(c_out_flat[(i*N+j)*8 +: 8]) !== golden_c[i][j]) begin
+                $display("  [FAIL] Test 3c C[%0d][%0d] mismatch after mid-run start", i, j);
+                fail_count = fail_count + 1;
+            end
+        end
+        $display("Test 3b (-128 clamp) and 3c (mid-run start ignore) Complete.");
+
         // 4. All-zero valid inputs (padding isolation check)
         for (i=0; i<N; i=i+1) for (k=0; k<K; k=k+1) A[i][k] = 8'sd0;
         for (k=0; k<K; k=k+1) for (j=0; j<N; j=j+1) B[k][j] = 8'sd0;

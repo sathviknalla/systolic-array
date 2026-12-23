@@ -1,119 +1,59 @@
-# Sparse Systolic Array Accelerator — Complete Verification & Signoff Audit Report
+# Sparse Systolic Array Accelerator — Audit Report (Step 0 Corrected)
 
 **Repository:** `https://github.com/sathviknalla/systolic-array`  
-**Audit Date:** 2026-12-22  
-**Purpose:** Exhaustive factual summary of RTL fixes, functional verification, Python golden model sweep, prior Vivado 2025.2 FPGA implementation, and LibreLane (OpenLane 2) Sky130A ASIC RTL-to-GDSII physical design. All numbers are taken verbatim from tool outputs and committed report files (`reports/` and `asic_sky130/`).
+**Audit Date:** 2026-12-23  
+**Summary Verdict:** Functional RTL-vs-Python verification **PASS** across `4×4` (100 RTL runs), `8×8` (100 RTL runs), and `16×16` (20 RTL runs); Artix-7 FPGA OOC **fails `8.30 ns` (120.48 MHz) with output delays** (**WNS = `-2.139 ns`**, ~95.8 MHz realized); Sky130A ASIC is **DRC/LVS clean; setup timing met at TT and FF, fails at SS** (DRV violations listed verbatim below). Legacy 155 ns SAIF power reports remain **invalid**.
 
 ---
 
-## 1. RTL Fixes & Enhancements
-1. **`total_cycles` counter bug fixed (`systolic_array.v`):**
-   - Previously, `else if (!done) total_cycles <= total_cycles + 1;` caused `total_cycles` to keep counting after `done` pulsed.
-   - Fixed to `else if (load_en || shift_en) total_cycles <= total_cycles + 1;`.
-2. **Configurable zero-gating baseline (`pe_cell.v` + `systolic_array.v`):**
-   - Added `parameter GATE = 1` passed from `systolic_array` down into every `pe_cell`:
-     ```verilog
-     wire signed [7:0] a_op = (!GATE || do_mac) ? a_in : 8'sd0;
-     wire signed [7:0] b_op = (!GATE || do_mac) ? b_in : 8'sd0;
-     ```
-   - Enables apples-to-apples power comparison of `GATE=1` vs. `GATE=0` on the **same** sparse workload.
-3. **Accumulator width check:**
-   - Already **32-bit signed** (`output reg signed [31:0] acc`) — no overflow risk for 4-term (or much larger) INT8 MAC sums.
-4. **Terminology fix:**
-   - Renamed "zero-skipping" → **"zero-gating"** throughout documentation (latency is fixed at `1 + (2N - 2) + K` cycles regardless of sparsity).
+## 1. Step 0 Fixes Applied
+1. **`golden_model.py` rewritten to drive actual RTL (`tb_golden_compare.v`):** Writes deterministic random signed INT8 vectors, simulates `systolic_array.v` via Icarus Verilog, compares every output element, `total_cycles`, and `skip_count` against Python, exits non-zero on mismatch.
+   - `4×4`: **PASS (100 RTL runs)** (11 cycles)
+   - `8×8`: **PASS (100 RTL runs)** (23 cycles)
+   - `16×16`: **PASS (20 RTL runs)** (47 cycles)
+2. **`total_cycles` ignores spurious mid-run `start` pulses:** Updated to `else if (load_en) total_cycles <= 1; else if (shift_en) total_cycles <= total_cycles + 1;`.
+3. **Directed `-128` clamp and mid-run `start` ignore tests added** to `tb_systolic_array.v`. All 4 configs (`4×4`/`8×8` × `GATE=0`/`1`) **PASS**.
+4. **`asic_sky130/config.json` fixed** to reference `"dir::../<file>.v"`.
+5. **Reproducible `run_vivado.tcl` and `constraints.xdc` committed** and re-run on current RTL.
+6. **Legacy SAIF/power reports flagged** in `reports/LEGACY_WARNING.md` (old 13 Sep run matched ~15% of nets over 155 ns and compared different workloads).
 
 ---
 
-## 2. Functional Verification (Icarus Verilog + Python Golden Model)
-- **Testbench:** `tb_systolic_array.v` (parameterized `N`, `K`, `GATE`; exits via `$fatal(1)` on any mismatch).
-- **Directed + Random Matrix Results:**
-
-| Config | Directed Tests | Random Signed Trials (back-to-back) | Latency (cycles) | Result |
-| :--- | :--- | :--- | :--- | :--- |
-| `4x4, GATE=1` | Dense, Sparse, Sat (`+127*+127`), Zero Pad, Extreme (`-128*-128`, `-128*+127`), Mid-run Reset, `total_cycles` hold-after-`done` | 100 | 11 | **PASS** |
-| `4x4, GATE=0` | Same 7 directed tests | 100 | 11 | **PASS** |
-| `8x8, GATE=1` | Same 7 directed tests | 100 | 23 | **PASS** |
-| `8x8, GATE=0` | Same 7 directed tests | 100 | 23 | **PASS** |
-
-- **Zero-gated MAC counts observed:**
-  - `4x4`: Test 1 (dense) = `0`, Test 2 (sparse) = `58`, Test 3 (sat) = `0`, Test 4 (all-zero valid) = `64`.
-  - `8x8`: Test 1 (dense) = `0`, Test 2 (sparse) = `470`, Test 3 (sat) = `0`, Test 4 (all-zero valid) = `512`.
-- **Python Golden Model (`golden_model.py`):**
-
-| Size | MACs | Latency (cycles) | Theoretical Peak GOPS @ 120.48 MHz (2 ops/MAC/cycle) | 100 Random Signed Tests |
-| :--- | :--- | :--- | :--- | :--- |
-| `4x4` | 64 | 11 | **3.86 GOPS** | PASS |
-| `8x8` | 512 | 23 | **15.42 GOPS** | PASS |
-| `16x16` | 4,096 | 47 | **61.69 GOPS** | PASS |
-
-**Not yet done (honest disclosure):**
-- AXI-Stream data / AXI4-Lite control interface and valid/ready backpressure handshake are **not** yet implemented.
-- **No** matched post-implementation SAIF comparison of `GATE=1` vs. `GATE=0` on the **same** sparse workload over thousands of cycles yet.
+## 2. FPGA Implementation (Vivado 2025.2, Artix-7 `xc7a100tcsg324-1`, `4×4 GATE=1`, OOC)
+- **Constraint:** `constraints.xdc` — `create_clock -period 8.300` (120.48 MHz) + `set_output_delay -clock clk 1.500 [all_outputs]`
+- **Post-Route Results (`reports/timing.rpt`, `util.rpt`, `power_impl.rpt`):**
+  - **WNS:** **`-2.139 ns`** (`TNS = -264.318 ns`, **203 / 2,235** failing endpoints; 10.439 ns critical path → **~95.8 MHz** realized Fmax)
+  - **WHS:** **`+0.014 ns`** (`THS = 0.000 ns`, 0 hold failures)
+  - **Slice LUTs:** **3,542** (5.59%), **Slice Registers:** **1,147** (0.90%), **DSPs:** **0**
+  - **Power (vectorless @ 120.48 MHz target):** **65.0 mW** dynamic, **84.0 mW** static, **149.0 mW** total
+- **Honest IO constraint disclosure:** `check_timing` reports **`no_output_delay (0)`** and **`no_input_delay (258)`**.
+- **4×4 throughput at realized 95.8 MHz:** Peak = **3.07 GOPS**, Effective (11 cyc) = **1.11 GOPS**. (`8×8` and `16×16` GOPS are un-synthesized projections only.)
 
 ---
 
-## 3. Legacy FPGA Synthesis & Power Status (Vivado 2025.2, Artix-7 `4x4` OOC)
-From prior `reports/timing.rpt` and `reports/util.rpt` (`xc7a100tcsg324-1`, `8.30 ns` constraint):
-- **Fmax:** `120.48 MHz` (`WNS = +0.101 ns`)
-- **Utilization:** `3,538` Slice LUTs, `1,146` Slice Registers, `0` DSPs (LUT-mapped multipliers)
-- **Legacy power report warning:** `reports/power_dense.rpt` and `reports/power_sparse.rpt` compared **different workloads** (dense vs. sparse) rather than `GATE=1` vs. `GATE=0`, and the SAIF matched only ~15% of post-implementation nets. The old `13.3%` dynamic / `33.3%` logic reduction claims have been **removed** from README and CV until re-measured properly.
+## 3. ASIC Physical Design — Sky130A (`4×4 GATE=1`, LibreLane `Classic` flow)
+**Status:** **DRC/LVS clean; setup timing met at TT and FF, fails at SS.** (NOT full timing/DRV signoff.)
 
----
-
-## 4. ASIC Physical Design — Sky130A RTL-to-GDSII (LibreLane / OpenLane 2, `4x4 GATE=1`)
-- **Toolchain (WSL2 Ubuntu 22.04, Nix 2.36.1):**
-  - LibreLane (`Classic` flow, `run_tag = sky130_run1`)
-  - Yosys `0.62`
-  - OpenROAD `dcf36133a369abc8f3c5e5738cd4d82e4903c0e0`
-  - KLayout `0.30.7`, Magic, Netgen
-  - Sky130A PDK (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`) via Ciel
-- **Config:** `asic_sky130/config.json` (`CLOCK_PERIOD = 20.0 ns` / 50 MHz target, `FP_CORE_UTIL = 35%`, `PL_TARGET_DENSITY_PCT = 45%`)
-- **Full Metrics:** `asic_sky130/metrics.json`, `asic_sky130/systolic_array.sdc`, `asic_sky130/manufacturability.rpt`
-
-### Check 1 — Physical Signoff Verification
-| Check | Metric Key | Value | Status |
-| :--- | :--- | :--- | :--- |
-| Detailed Routing DRC | `route__drc_errors` | **0** | PASS |
-| Magic DRC | `magic__drc_error__count` | **0** | PASS |
-| KLayout DRC | `klayout__drc_error__count` | **0** | PASS |
-| Magic vs KLayout XOR | `design__xor_difference__count` | **0** | PASS |
-| Netgen LVS Errors | `design__lvs_error__count` | **0** | PASS |
-| LVS Device Diffs | `design__lvs_device_difference__count` | **0** | PASS |
-| LVS Net Diffs | `design__lvs_net_difference__count` | **0** | PASS |
-| LVS Property Fails | `design__lvs_property_fail__count` | **0** | PASS |
-
-### Check 2 — Area, Multi-Corner STA & Power
-| Metric | Value | Notes |
+| Check / Metric | Value | Status / Notes |
 | :--- | :--- | :--- |
-| Die Area | **608,941 µm²** (`0.609 mm²`) | Sky130A `sky130_fd_sc_hd` |
-| Core Area | **581,558 µm²** (`0.582 mm²`) | |
-| Standard Cell Count | **30,744** | Utilization: **42.59%** |
-| Setup WNS (`nom_tt_025C_1v80`) | **`+5.132 ns`** | Implied path ~14.87 ns (**~67.3 MHz** typical) |
-| Setup WNS (`nom_ff_n40C_1v95`) | **`+7.568 ns`** | Implied path ~12.43 ns (**~80.4 MHz** fast) |
-| Setup WNS (`nom_ss_100C_1v60`) | **`-2.010 ns`** | Worst-case SS slow corner @ 20 ns |
-| Setup WNS (`max_ss_100C_1v60`) | **`-2.375 ns`** | Implied path ~22.38 ns (**~44.7 MHz** worst-case SS) |
-| Hold WNS (`nom_tt_025C_1v80`) | **`+0.314 ns`** | |
-| Hold WNS (`min_ff_n40C_1v95`) | **`+0.105 ns`** | |
-| Hold WNS (`max_ss_100C_1v60`) | **`+0.881 ns`** | |
-| Setup Violations (across 9 corners) | **689** | Exclusively in `ss_100C_1v60` corners @ 20 ns |
-| Hold Violations (across 9 corners) | **0** | Clean across all 9 corners |
-| Total Power (`nom_tt_025C_1v80`) | **7.379 mW** | Internal: 4.921 mW, Switching: 2.457 mW, Leakage: 612.3 nW |
-| Peak Sky130A Throughput (`4x4` @ 67.3 MHz TT) | **~2.15 GOPS** | `2 * 16 PEs * 67.3 MHz` (~291 GOPS/W using nominal vectorless power) |
-
-### Check 3 — Final Output Artifacts (Generated Locally in WSL2)
-GDS/DEF/netlist binaries are omitted from Git due to size; exact sizes & SHA256 below:
-- `gds/systolic_array.gds`: **41,801,960 bytes** — SHA256: `13badb37b656bd1a030b8896ca0db1885ed507736ffd786e8af22eba815cf3e3`
-- `def/systolic_array.def`: **27,080,162 bytes**
-- `nl/systolic_array.nl.v`: **7,369,138 bytes**
-- `pnl/systolic_array.pnl.v`: **14,890,886 bytes**
-- `sdc/systolic_array.sdc`: **83,647 bytes** (committed in `asic_sky130/`)
-- `metrics.json`: **18,001 bytes** (committed in `asic_sky130/`)
+| Routing / Magic DRC / KLayout DRC | **0 / 0 / 0** | PASS |
+| Magic-vs-KLayout XOR / Netgen LVS | **0 / 0** | PASS (0 device/net/property diffs) |
+| Die / Core Area | **608,941 / 581,558 µm²** | 30,744 std cells (42.59% util) |
+| Setup WNS (`nom_tt_025C_1v80`) | **`+5.132 ns`** | ~67.3 MHz typical |
+| Setup WNS (`nom_ff_n40C_1v95`) | **`+7.568 ns`** | ~80.4 MHz fast |
+| Setup WNS (`nom_ss_100C_1v60`) | **`-2.010 ns`** | 229 violations |
+| Setup WNS (`max_ss_100C_1v60`) | **`-2.375 ns`** | 256 violations (~44.7 MHz worst-case SS) |
+| Total Setup Violations (9 corners) | **689** | Exclusively SS corners @ 20 ns |
+| Total Hold Violations (9 corners) | **0** | `min_ff_n40C_1v95`: `+0.105 ns` |
+| Max Slew Violations (worst / `nom_tt`) | **3,610 / 236** | Reported verbatim from `metrics.json` |
+| Max Cap Violations (worst / `nom_tt`) | **1 / 0** | SS corners only |
+| Max Fanout Violations | **6** | All 9 corners |
+| Total Power (`nom_tt_025C_1v80`, vectorless @ **50 MHz**) | **7.379 mW** | Internal 4.921 mW, Switching 2.457 mW, Leakage 612.3 nW |
+| **GOPS/W @ 50 MHz (exact power clock)** | **216.8 GOPS/W peak** / **78.9 GOPS/W effective** | 1.60 GOPS peak, 0.582 GOPS effective (11 cyc), vectorless |
+| Local GDSII | `systolic_array.gds` (41,801,960 B) | SHA256: `13badb37b656bd1a030b8896ca0db1885ed507736ffd786e8af22eba815cf3e3` |
 
 ---
 
-## 5. Known Warnings & Honest Disclosures
-- **Worst-case SS corner setup timing:** Closes at ~44.7 MHz (`max_ss_100C_1v60`: `-2.375 ns` @ 20 ns). Typical (`nom_tt_025C_1v80`) closes with `+5.132 ns` margin (~67.3 MHz).
-- **Max Slew / Max Cap warnings:** OpenROAD reported max_slew violations in TT/SS and max_cap violations in SS corners (generic fallback SDC without custom IO delay files).
-- **Power estimate caveat:** Sky130A `7.379 mW` is OpenSTA's vectorless typical-corner estimate (NOT VCD/SAIF-annotated). GOPS/W derived from it should be labeled as nominal/vectorless only.
-- **No `VSRC_LOC_FILES`:** IR drop analysis ran without custom pad/bump voltage source locations.
-- **Open-source Sky130A vs. Cadence Genus/Innovus:** This run uses **LibreLane (Yosys/OpenROAD/Magic/Netgen/KLayout)** on **Sky130A (130 nm)**, NOT Cadence Genus/Innovus.
+## 4. Remaining Roadmap Work (Not Yet Completed)
+- **Step 4:** Matched post-implementation Vivado `timesim` SAIF power sweep (`GATE=1` vs. `GATE=0`, 0/25/50/75/90% sparsity, ≥1,000 back-to-back matrices, ≥90% net match rate).
+- **Step 3:** AXI-Stream data + AXI4-Lite control wrapper and SoC integration with RV32I core.

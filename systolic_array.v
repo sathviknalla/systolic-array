@@ -24,11 +24,11 @@ module systolic_array #(
         .load_en(load_en), .shift_en(shift_en), .done(done)
     );
     
-    // Cycle counter for testbench self-checking
+    // Cycle counter for testbench self-checking (ignores start while a run is active)
     always @(posedge clk or posedge rst) begin
         if (rst) total_cycles <= 0;
-        else if (start) total_cycles <= 0;
-        else if (load_en || shift_en) total_cycles <= total_cycles + 1;
+        else if (load_en) total_cycles <= 1;
+        else if (shift_en) total_cycles <= total_cycles + 1;
     end
 
     wire [7:0] a_wires [0:N-1][0:N];
