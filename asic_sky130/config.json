@@ -9,7 +9,8 @@
     "dir::skip_counter.v"
   ],
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 22.0,
+  "CLOCK_PERIOD": 28.0,
+  "IO_DELAY_CONSTRAINT": 7,
   "FP_CORE_UTIL": 55,
   "PL_TARGET_DENSITY_PCT": 65,
   "FP_PDN_CORE_RING": true,
@@ -26,7 +27,6 @@
   "RUN_ANTENNA_REPAIR": true,
   "PL_RESIZER_TIMING_OPTIMIZE": true,
   "GRT_RESIZER_TIMING_OPTIMIZE": true,
-  "DESIGN_REPAIR_CORNERS": ["nom_tt_025C_1v80", "nom_ss_100C_1v60", "nom_ff_n40C_1v95"],
   "RUN_POST_GRT_DESIGN_REPAIR": true,
   "RUN_POST_GRT_RESIZER_TIMING": true
 }
