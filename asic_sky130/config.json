@@ -1,20 +1,32 @@
 {
   "DESIGN_NAME": "systolic_array",
   "VERILOG_FILES": [
-    "dir::../systolic_array.v",
-    "dir::../pe_cell.v",
-    "dir::../cycle_ctrl.v",
-    "dir::../shiftbuf.v",
-    "dir::../requant_unit.v",
-    "dir::../skip_counter.v"
+    "dir::systolic_array.v",
+    "dir::pe_cell.v",
+    "dir::cycle_ctrl.v",
+    "dir::shiftbuf.v",
+    "dir::requant_unit.v",
+    "dir::skip_counter.v"
   ],
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 20.0,
-  "FP_CORE_UTIL": 35,
-  "PL_TARGET_DENSITY_PCT": 45,
+  "CLOCK_PERIOD": 22.0,
+  "FP_CORE_UTIL": 55,
+  "PL_TARGET_DENSITY_PCT": 65,
+  "FP_PDN_CORE_RING": true,
+  "FP_PDN_CORE_RING_VWIDTH": 3.1,
+  "FP_PDN_CORE_RING_HWIDTH": 3.1,
+  "FP_PDN_CORE_RING_VSPACING": 1.7,
+  "FP_PDN_CORE_RING_HSPACING": 1.7,
+  "FP_PDN_CORE_RING_VOFFSET": 6,
+  "FP_PDN_CORE_RING_HOFFSET": 6,
   "RUN_LVS": true,
   "RUN_MAGIC_DRC": true,
   "RUN_KLAYOUT_DRC": true,
   "RUN_KLAYOUT_XOR": true,
-  "RUN_ANTENNA_REPAIR": true
+  "RUN_ANTENNA_REPAIR": true,
+  "PL_RESIZER_TIMING_OPTIMIZE": true,
+  "GRT_RESIZER_TIMING_OPTIMIZE": true,
+  "DESIGN_REPAIR_CORNERS": ["nom_tt_025C_1v80", "nom_ss_100C_1v60", "nom_ff_n40C_1v95"],
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true
 }
